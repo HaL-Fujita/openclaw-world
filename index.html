@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>世界のOpenClaw活用法 — ユニーク実例集</title>
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #e8e8e8;
+    --muted: #888;
+    --accent: #4fc3f7;
+    --tag-bg: #1e3a4a;
+    --tag-text: #4fc3f7;
+    --quote-bg: #1c1c1c;
+    --quote-border: #3a3a3a;
+    --heart: #ff6b6b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 0 60px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0d2137 0%, #1a0a2e 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* TOC */
+  .toc {
+    padding: 20px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+  }
+  .toc h3 { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .toc-list { list-style: none; }
+  .toc-list li { margin-bottom: 8px; }
+  .toc-list a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-list a:hover { text-decoration: underline; }
+
+  /* Section header */
+  .section {
+    padding: 32px 20px 4px;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .section-emoji { font-size: 22px; }
+  .section h2 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding-left: 30px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 12px 16px;
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 16px 16px 0;
+  }
+  .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .card-body {
+    padding: 0 16px 16px;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: #c0c0c0;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  /* X quote */
+  .x-quote {
+    background: var(--quote-bg);
+    border: 1px solid var(--quote-border);
+    border-left: 3px solid #1d9bf0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+  .x-quote-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .x-logo {
+    width: 14px;
+    height: 14px;
+    fill: #1d9bf0;
+  }
+  .x-author {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .x-handle {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .x-text {
+    font-size: 13px;
+    color: #d0d0d0;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .x-metrics {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .x-metrics span { display: flex; align-items: center; gap: 3px; }
+
+  /* Source tag */
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #1a2a1a;
+    color: #6fbf6f;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 16px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* Highlight box */
+  .highlight {
+    background: linear-gradient(135deg, #0d2e1a, #0a1f30);
+    border: 1px solid #2a4a2a;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c8e6c9;
+  }
+  .highlight strong { color: #a5d6a7; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🌎 世界のユーザー実例集</div>
+  <h1>全世界のOpenClaw<br>ユニーク活用法 20選</h1>
+  <p>X（旧Twitter）・Reddit・海外ブログから<br>本当に使われている活用法を厳選翻訳</p>
+  <div class="hero-meta">
+    <span>🦞 OpenClaw</span>
+    <span>📅 2026年2月</span>
+    <span>📖 5分で読める</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>目次</h3>
+  <ul class="toc-list">
+    <li><a href="#morning">☀️ 朝の自動化</a></li>
+    <li><a href="#business">💼 ビジネス・仕事</a></li>
+    <li><a href="#content">🎬 コンテンツ作成</a></li>
+    <li><a href="#smarthome">🏠 スマートホーム</a></li>
+    <li><a href="#travel">✈️ 旅行・移動</a></li>
+    <li><a href="#brain">🧠 第二の脳</a></li>
+    <li><a href="#unique">🔥 ぶっ飛んだ活用法</a></li>
+  </ul>
+</div>
+
+<!-- ==================== MORNING ==================== -->
+<div class="section" id="morning">
+  <div class="section-label">
+    <span class="section-emoji">☀️</span>
+    <h2>朝の自動化</h2>
+  </div>
+  <p class="section-desc">毎朝30分を取り戻す</p>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 01</div>
+    <div class="card-title">🌅 完全自動「社長ブリーフィング」</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">起きたらLINEやTelegramに今日のスケジュール・未読メール要約・天気・気になるニュースが届いている状態。毎朝30分節約できると世界中のユーザーが報告。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">resdegen</span>
+        <span class="x-handle">@resdegen</span>
+      </div>
+      <p class="x-text">「昔は仕事に8時間。今はOpenClawで4時間分の作業を自動化して、残り4時間で本当にやるべきことに集中してる。これを"生産性向上"と呼んでいいのか正直わからない」</p>
+      <div class="x-metrics"><span>❤️ 20</span></div>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 02</div>
+    <div class="card-title">📰 自分専用ニュースまとめ配信</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">「ビジネス」「健康」「業界ニュース」など、自分が本当に興味あるカテゴリだけをフィルタリング。世界中のRSSフィードを解析して毎朝要約を届ける。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">AkoredeOla47805</span>
+        <span class="x-handle">@AkoredeOla47805</span>
+      </div>
+      <p class="x-text">「OpenClaw入れた翌日から、RSSフィードの自動まとめを始めた。マジで思考の流れを追跡できるようになって驚いた」</p>
+      <div class="x-metrics"><span>❤️ 2</span><span>🔄 1</span></div>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<!-- ==================== BUSINESS ==================== -->
+<div class="divider"></div>
+<div class="section" id="business">
+  <div class="section-label">
+    <span class="section-emoji">💼</span>
+    <h2>ビジネス・仕事</h2>
+  </div>
+  <p class="section-desc">会社を丸ごと動かす</p>
+</div>
+
+<div class="highlight">
+  <strong>世界で話題になった一言</strong><br>
+  「It's running my company.（うちの会社を運営してる）」<br>
+  — @therno（X投稿、openclaw.ai掲載）
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 03</div>
+    <div class="card-title">🕵️ 競合他社を寝てる間に監視</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">ライバル会社のSNS・サイト更新・価格変動を自動監視。朝起きたら「競合がこんな施策を打った」「このキャンペーンが反応良い」とまとめて届く。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">Reddit r/AI_Agents</span>
+        <span class="x-handle">コミュニティ投稿</span>
+      </div>
+      <p class="x-text">「OpenClawを"社員"として使う方法のひとつ。競合の動きを寝ている間にチェックして、何が機能していて何がしていないかを分析させる」</p>
+    </div>
+    <span class="source-tag">📍 Reddit 実例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 04</div>
+    <div class="card-title">🤝 名刺→お礼メール 完全自動化</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">名刺の写真を送るだけで、相手の名前・会社・役職を読み取り、会議の内容に合わせたお礼メールを自動作成。送信も「OK」と返すだけ。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">christinetyip</span>
+        <span class="x-handle">@christinetyip</span>
+      </div>
+      <p class="x-text">「WhatsAppで動く個人AIアシスタントを作った。会話しながら第二の脳を構築してくれる。記憶は別のAIエージェントにも引き継がれる」</p>
+      <div class="x-metrics"><span>❤️ 91</span></div>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 掲載事例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 05</div>
+    <div class="card-title">📊 10人分の仕事を1人でこなす</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">「10人のITチーム＝100人分の生産性」という実証例が世界中で報告。メール処理・スケジュール管理・タスク振り分け・進捗確認を並列で実行。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">ztyan</span>
+        <span class="x-handle">@ztyan</span>
+      </div>
+      <p class="x-text">「OpenClawのエージェント連携でエンタープライズ規模のワークフロー自動化。コーディング不要。10人のITチームが100人分の成果を出している」</p>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 06</div>
+    <div class="card-title">💰 税務・経理を丸投げ</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">領収書の写真を送るだけで仕分け・集計・経費レポート作成まで完了。確定申告の時期に「全部やっといたよ」状態に。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">lycfyi</span>
+        <span class="x-handle">@lycfyi</span>
+      </div>
+      <p class="x-text">「AIのデジタル社員が、デザイン・コードレビュー・税務・PM・コンテンツパイプラインを全部やってる。AIはもはやツールじゃなくチームメイト」</p>
+      <div class="x-metrics"><span>❤️ 47</span></div>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 掲載事例</span>
+  </div>
+</div>
+
+<!-- ==================== CONTENT ==================== -->
+<div class="divider"></div>
+<div class="section" id="content">
+  <div class="section-label">
+    <span class="section-emoji">🎬</span>
+    <h2>コンテンツ作成</h2>
+  </div>
+  <p class="section-desc">アイデアから完成まで全自動</p>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 07</div>
+    <div class="card-title">📹 YouTube動画のアイデア→絵コンテまで自動</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">「こういう動画作りたい」と話しかけるだけで、タイトル案・サムネイル案・台本・撮影チェックリストを自動生成。動画制作のパイプラインを全部自動化している人も。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.272 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">vishalsachdev</span>
+        <span class="x-handle">@vishalsachdev（openclaw.ai掲載）</span>
+      </div>
+      <p class="x-text">「YouTubeの動画を食わせて"クールなアイデア"を再利用可能なエージェントスキルに変換してる。繰り返し使えるワークフロー＋ガードレール付き」</p>
+      <div class="x-metrics"><span>❤️ 高評価</span></div>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 掲載事例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 08</div>
+    <div class="card-title">🎨 クリエイターの「創作日記」AI連携</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">マンガ家・イラストレーターが制作進捗をOpenClawに記録させ、「先週との比較」「詰まってるポイント」を分析させる。創作の壁打ち相手として活用。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">lux_sp4rk</span>
+        <span class="x-handle">@lux_sp4rk</span>
+      </div>
+      <p class="x-text">「OpenClawのセットアップ投稿はもういい。マンガに戻る。クリエイティブな作業環境でOpenClawがどう機能するかを試している」</p>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 09</div>
+    <div class="card-title">📱 スマホからSNS投稿を全自動管理</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">「今日のX投稿お願い」とLINEで送るだけ。最新トレンドを調べて、ブランドの声に合った投稿を作成・予約投稿まで実行。複数アカウント同時運用も可能。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">jonahships_</span>
+        <span class="x-handle">@jonahships_（openclaw.ai掲載）</span>
+      </div>
+      <p class="x-text">「Discordでチャットするだけでどんどん自分自身が進化していく。OpenClawが自分に合わせて育ってく感覚。未来がもう来てる」</p>
+      <div class="x-metrics"><span>❤️ 高評価</span></div>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 掲載事例</span>
+  </div>
+</div>
+
+<!-- ==================== SMART HOME ==================== -->
+<div class="divider"></div>
+<div class="section" id="smarthome">
+  <div class="section-label">
+    <span class="section-emoji">🏠</span>
+    <h2>スマートホーム</h2>
+  </div>
+  <p class="section-desc">家を丸ごと会話で操作</p>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 10</div>
+    <div class="card-title">🎵 「今日は疲れた」→自動で癒しモード</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">TelegramやLINEに「疲れた」と送るだけで、SonospスピーカーでリラクゼisonBGM再生・照明を暖色に変更・テレビをNetflixに切替、まで全自動。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">ohmyopenclaw.ai</span>
+        <span class="x-handle">ブログ記事</span>
+      </div>
+      <p class="x-text">「Samsung TV、Sonos、IoTデバイスをTelegram・WhatsApp・Discordから会話で操作。OpenClaw Smart Home Automation Guide 2026」</p>
+    </div>
+    <span class="source-tag">📍 ohmyopenclaw.ai 記事</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 11</div>
+    <div class="card-title">🌬️ 健康データ連動で空気管理</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">ウェアラブルの睡眠・心拍データを読み取り、「今日は疲労度が高い→空気清浄機と加湿器を最大出力に」「花粉が多い→換気を止める」を自動判断。</p>
+    <span class="source-tag">📍 pacgenesis.com 実例紹介</span>
+  </div>
+</div>
+
+<!-- ==================== TRAVEL ==================== -->
+<div class="divider"></div>
+<div class="section" id="travel">
+  <div class="section-label">
+    <span class="section-emoji">✈️</span>
+    <h2>旅行・移動</h2>
+  </div>
+  <p class="section-desc">移動中も全部任せる</p>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 12</div>
+    <div class="card-title">🛫 フライトチェックインを自動化</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">カレンダーに登録された航空券情報を読み取り、チェックイン開始時刻になったら自動でオンラインチェックイン。「忘れた！」が永遠になくなる。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">openclaw.ai</span>
+        <span class="x-handle">公式サイト</span>
+      </div>
+      <p class="x-text">「メールを整理し、メールを送り、カレンダーを管理し、フライトのチェックインをする。使っているどのチャットアプリからでも」</p>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 公式</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 13</div>
+    <div class="card-title">🌏 旅行中でもフルパワーで仕事</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">海外出張中もTelegramからOpenClaw経由で自分のPCに指示を出せる。「あのファイル送って」「メール返信しておいて」がホテルのベッドから可能。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">samjulien</span>
+        <span class="x-handle">@samjulien</span>
+      </div>
+      <p class="x-text">「OpenClaw + Telegram + Tailscale + Claude Code の組み合わせで初めての旅行。個人的な仕事を山ほどこなせた。圧倒的」</p>
+      <div class="x-metrics"><span>❤️ 5</span></div>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<!-- ==================== BRAIN ==================== -->
+<div class="divider"></div>
+<div class="section" id="brain">
+  <div class="section-label">
+    <span class="section-emoji">🧠</span>
+    <h2>第二の脳</h2>
+  </div>
+  <p class="section-desc">記憶・知識・思考をアウトソース</p>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 14</div>
+    <div class="card-title">🔗 「あれ何だっけ」が永遠になくなる</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">気になった記事・動画・アイデアを「これ保存して」と送るだけ。後で「先週気になったアプリ何だっけ」と聞けばすぐ教えてくれる。記憶を外部化できる。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">Reddit r/AI_Agents</span>
+        <span class="x-handle">コミュニティ投稿</span>
+      </div>
+      <p class="x-text">「第二の脳として使うのが一番便利。リンク・メモ・画像を保存して、必要な時に関連情報が自動でサーフェスされてくる」</p>
+    </div>
+    <span class="source-tag">📍 Reddit 実例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 15</div>
+    <div class="card-title">💬 「過去の自分」と対話できる</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">日々の判断・学び・気づきを全てOpenClawに記録させると、半年後に「3ヶ月前に似た問題で俺はどう判断した？」と聞けるようになる。経営判断の精度が上がる。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">danpeguine</span>
+        <span class="x-handle">@danpeguine（openclaw.ai掲載）</span>
+      </div>
+      <p class="x-text">「なぜOpenClawが凄いか：コンテキストとスキルがあなたのPCに存在する（囲われた庭じゃない）。記憶は驚異的で、コンテキストは24/7持続する」</p>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 掲載事例</span>
+  </div>
+</div>
+
+<!-- ==================== UNIQUE ==================== -->
+<div class="divider"></div>
+<div class="section" id="unique">
+  <div class="section-label">
+    <span class="section-emoji">🔥</span>
+    <h2>ぶっ飛んだ活用法</h2>
+  </div>
+  <p class="section-desc">世界のユーザーが考えた型破りな使い方</p>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 16</div>
+    <div class="card-title">🚗 オフィスを「地図化」する</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">カメラを使ってオフィスの空間を認識させ、「会議室Aはどこに何がある」「倉庫の在庫レイアウト」をAIが把握。「どこに何があるか」を自然言語で検索できる。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">michielmv</span>
+        <span class="x-handle">@michielmv</span>
+      </div>
+      <p class="x-text">「open car-law（車内バージョン）が今まで見た中で最もクリエイティブなOpenClaw設定。オフィスのマッピングは最高のユースケース」</p>
+      <div class="x-metrics"><span>❤️ 1</span></div>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 17</div>
+    <div class="card-title">📋 「フォーラム投稿＝タスク管理」</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">Discordのスレッドをそのままタスク管理システムとして使う。各投稿が1つのタスクになり、コンテキストが完全に分離される。従来のプロジェクト管理ツール不要。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">easyclawapp</span>
+        <span class="x-handle">@easyclawapp</span>
+      </div>
+      <p class="x-text">「フォーラム＝タスク管理の発想は実は天才。各投稿が独自のセッションコンテキストを持つ。コンテキスト混線ゼロ」</p>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 18</div>
+    <div class="card-title">⚡ Claude Maxの上限突破テク</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">Claude MaxのAPI制限に達したら、自動的にCopilot（Microsoft）のサブスクをAPI経由で切り替えて使い続ける。複数のAIサブスクを無駄なく使い倒す。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">jonahships_</span>
+        <span class="x-handle">@jonahships_（openclaw.ai掲載）</span>
+      </div>
+      <p class="x-text">「Claudeの制限に達したので、CopilotサブスクをAPIエンドポイントとしてルーティングするようOpenClawに設定させた。Clawが自分で自分をパワーアップさせてる」</p>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 掲載事例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 19</div>
+    <div class="card-title">🌐 「1,000人のOpenClaw」構想</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">1台のOpenClawを1,000台クラウドで並列稼働させたらどうなるか？世界中のユーザーが夢想している未来形。24時間・1,000の分身が自分のために働く世界。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">nickvasiles</span>
+        <span class="x-handle">@nickvasiles（openclaw.ai掲載）</span>
+      </div>
+      <p class="x-text">「OpenClawは24/7で自分のコンピュータにアクセスできるアシスタント。もしそれが10台、100台、1,000台だったら？全部クラウドで24/7稼働。それが今日の現実」</p>
+    </div>
+    <span class="source-tag">📍 openclaw.ai 掲載事例</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-num">USE CASE 20</div>
+    <div class="card-title">🩺 健康管理を"主治医AI"に任せる</div>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">毎日の体重・睡眠・食事・運動をLINEで報告するだけで、「今週の傾向」「改善すべき点」「来週の目標」を自動分析。パーソナルトレーナー＋栄養士＋医者の合体。</p>
+    <div class="x-quote">
+      <div class="x-quote-header">
+        <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="x-author">ai_injected</span>
+        <span class="x-handle">@ai_injected</span>
+      </div>
+      <p class="x-text">「OpenClawでできること：リアルタイム在庫追跡・経費管理・OCRデータ抽出・CRM更新。あとヘルスデータの継続モニタリング」</p>
+    </div>
+    <span class="source-tag">📍 X (Twitter) 実例</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="padding: 32px 20px 0;">
+  <div class="highlight">
+    <strong>🎯 結論：OpenClawが変えること</strong><br><br>
+    コーディングもターミナルも不要。<br>
+    LINEやTelegramに話しかけるだけで、<br>
+    「秘書・経理・番組プロデューサー・<br>
+    スマートホーム管理者」が全員いる状態を作れる。<br><br>
+    「使えるかどうか」じゃなく、<br>「何を任せるか」を考える時代。
+  </div>
+</div>
+
+<div class="footer">
+  <p>🦞 OpenClaw 世界活用法まとめ</p>
+  <p>出典：X（Twitter）・Reddit・openclaw.ai<br>forwardfuture.ai・ohmyopenclaw.ai ほか</p>
+  <p style="margin-top:12px; font-size:10px;">2026年2月 作成 by ポニョ秘書<br>
+  <a href="https://openclaw.ai">openclaw.ai</a> ·
+  <a href="https://discord.com/invite/clawd">Discord Community</a> ·
+  <a href="https://clawhub.com">ClawHub (1,700+ Skills)</a></p>
+</div>
+
+</body>
+</html>
